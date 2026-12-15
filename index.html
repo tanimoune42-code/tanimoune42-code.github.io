@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarketHub - Pi Marketplace</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f2fa;
+      color: #29213b;
+    }
+    header {
+      background: #642b83;
+      color: white;
+      padding: 22px;
+      text-align: center;
+    }
+    .container {
+      max-width: 850px;
+      margin: 25px auto;
+      padding: 15px;
+    }
+    .welcome, .product, .login {
+      background: white;
+      padding: 20px;
+      margin-bottom: 18px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #0001;
+    }
+    button {
+      background: #642b83;
+      color: white;
+      border: 0;
+      padding: 12px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    input {
+      width: 95%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MarketHub π</h1>
+    <p>Buy and Sell with Pi Network</p>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <h2>Welcome to MarketHub!</h2>
+      <p>Your marketplace for buying and selling products using Pi.</p>
+    </section>
+
+    <section class="login">
+      <h2>Join MarketHub</h2>
+      <button onclick="alert('Pi Sign-In will be connected next!')">
+        Sign in with Pi
+      </button>
+    </section>
+
+    <section class="product">
+      <h2>Sell a Product</h2>
+      <input id="productName" placeholder="Product name">
+      <input id="productPrice" type="number" placeholder="Price in Pi">
+      <button onclick="addProduct()">Add Product</button>
+    </section>
+
+    <section>
+      <h2>Available Products</h2>
+      <div id="products">
+        <p>No products yet. Be the first to sell!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    MarketHub © 2026 - Built for Pi Network
+  </footer>
+
+  <script>
+    function addProduct() {
+      const name = document.getElementById("productName").value.trim();
+      const price = document.getElementById("productPrice").value;
+      if (!name || !price || Number(price) <= 0) {
+        alert("Please enter a product name and valid price.");
+        return;
+      }
+      const item = document.createElement("div");
+      item.className = "product";
+      item.textContent = name + " - " + price + " Pi";
+      document.getElementById("products").appendChild(item);
+      document.getElementById("productName").value = "";
+      document.getElementById("productPrice").value = "";
+    }
+  </script>
+</body>
+</html>
