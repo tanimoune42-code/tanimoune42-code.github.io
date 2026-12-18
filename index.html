@@ -66,8 +66,8 @@
 
     <section class="login">
       <h2>Join MarketHub</h2>
-      <button onclick="alert('Pi Sign-In will be connected next!')">
-        Sign in with Pi
+      <button onclick="signInWithPi()"
+    Sign in with Pi
       </button>
     </section>
 
@@ -105,6 +105,13 @@
       document.getElementById("productName").value = "";
       document.getElementById("productPrice").value = "";
     }
-  </script>
+  async function signInWithPi() {
+  try {
+    const auth = await Pi.authenticate(["username"]);
+    alert("Welcome " + auth.user.username);
+  } catch (error) {
+    alert("Pi sign-in failed");
+  }
+    }</script>
 </body>
 </html>
